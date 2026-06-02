@@ -1,0 +1,106 @@
+2026-05-30 16:02:47,114 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:02:47,124 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:06:52,833 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:06:52,842 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:09:22,908 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:09:22,911 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:11:14,270 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:11:14,273 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:13:07,465 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:13:07,468 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:18:17,348 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:18:17,351 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:38:07,836 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:38:07,860 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:46:07,914 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:46:07,935 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:53:00,067 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:53:00,091 - telegram.ext.Application - INFO - Application started
+2026-05-30 16:53:56,564 - root - ERROR - Exception while handling an update:
+Traceback (most recent call last):
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_application.py", line 1315, in process_update
+    await coroutine
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 159, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\orlan\OneDrive\Documentos\SketchBot\SketchBot_1.0\handlers\economy.py", line 32, in send_token
+    txt = str(update.message.text).lower()
+              ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'text'
+2026-05-30 16:56:17,173 - apscheduler.scheduler - INFO - Scheduler started
+2026-05-30 16:56:17,176 - telegram.ext.Application - INFO - Application started
+2026-05-31 01:01:23,087 - asyncio - ERROR - Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo host remoto
+2026-05-31 22:10:40,283 - telegram.ext - INFO - Network Retry Loop (Polling Updates): Flood control exceeded. Retry in 5 seconds. Adding 0.5 seconds to the specified time.
+2026-05-31 22:10:46,752 - root - ERROR - Exception while handling an update:
+Traceback (most recent call last):
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 134, in network_retry_loop
+    await do_action()
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_utils\networkloop.py", line 127, in do_action
+    action_cb_task.result()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_extbot.py", line 676, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\_bot.py", line 4780, in get_updates
+    await self._post(
+    ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    ),
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\_bot.py", line 703, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\ext\_extbot.py", line 372, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\_bot.py", line 732, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\request\_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\site-packages\telegram\request\_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.NetworkError: Bad Gateway
+2026-06-01 06:47:13,863 - apscheduler.scheduler - INFO - Scheduler started
+2026-06-01 06:47:14,021 - telegram.ext.Application - INFO - Application started
+2026-06-01 19:34:55,932 - asyncio - ERROR - Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\orlan\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo host remoto
