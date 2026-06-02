@@ -19,11 +19,13 @@ The bot is designed to handle multiple communities simultaneously with a robust 
 The SketchBot comes packed with commands tailored for economy management, NFT trading, and group engagement. Below is a detailed list of the main commands:
 
 ### 💼 Account & Wallet Management
+
 - **`/wax <wallet.wam>`**: Link your WAX wallet to your Telegram account. Required for receiving NFTs and withdrawing tokens.
 - **`/user`**: View your complete user profile, including internal balances and statistics.
 - **`/bal`**: Check your current SKArt and LOVE token balances.
 
 ### 💰 Economy & Tokens
+
 - **`/reward`**: Claim your daily SKArt token reward.
 - **`/claim`**: Claim occasional drops or community gifts.
 - **`/deposit`**: Deposit SKART from Skart Coin NFTs into your bot balance.
@@ -35,12 +37,15 @@ The SketchBot comes packed with commands tailored for economy management, NFT tr
 - **`/love2wallet <amount>`**: Withdraw LOVE tokens to your WAX wallet.
 
 ### 🖼️ NFT Marketplace
+
 - **`/list`**: Display the list of NFTs currently available for purchase in the internal marketplace.
 - **`/skbuy <template_id>`**: Purchase an NFT using your SKArt token balance. The NFT is minted/sent to your WAX wallet.
 - **`/drops`**: View the latest Sketch Art NFT drops and news.
 
 ### 🎲 Minigames & Fun
+
 *Note: Minigames use native Telegram dice animations and may have entry fees or cooldowns depending on the group.*
+
 - **`/roll <bet>`**: Play the Dice game (🎲) against the bot.
 - **`/slot`**: Spin the Slot Machine (🎰) for a chance to win the Jackpot.
 - **`/dart <bet>`**: Test your aim with the Dart game (🎯).
@@ -59,18 +64,22 @@ The SketchBot comes packed with commands tailored for economy management, NFT tr
 ## 🚀 Setup & Installation
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/your-username/SketchBot.git
 cd SketchBot
 ```
 
 ### 2. Install Dependencies
+
 Create a virtual environment (recommended) and install the required Python packages:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Environment Variables Configuration (`.env`)
+
 The bot uses a `.env` file to keep your private keys and database credentials secure. Create a file named `.env` in the root folder with the following structure:
 
 ```env
@@ -98,13 +107,16 @@ MINT_PK=your_mint_private_key_here
 The SketchBot relies on a MySQL database to manage user balances, stats, and configurations. It uses a **Connection Pool** (`db.py`) to handle thousands of messages concurrently without blocking the event loop.
 
 ### 1. Create the Database
+
 Open your MySQL console or a tool like phpMyAdmin/DBeaver and run:
+
 ```sql
 CREATE DATABASE sketchbot;
 USE sketchbot;
 ```
 
 ### 2. Required Tables
+
 You must create the following tables to ensure all modules work correctly:
 
 - **`userinfo`**: Stores the Telegram `chat_id`, Username, and Linked WAX Wallet.
@@ -127,7 +139,9 @@ To get the bot running on Telegram, you need to register it:
 4. BotFather will give you an **HTTP API Token**. Copy this token and paste it into your `.env` file under `API_KEY`.
 
 ### Enabling Inline Queries & Group Privacy
+
 For the best experience, configure the following settings in @BotFather:
+
 1. Send `/mybots` ➡️ Select your bot ➡️ **Bot Settings**.
 2. **Inline Mode**: Turn this **ON** (allows the bot to be called via `@yourbotname`).
 3. **Group Privacy**: Turn this **OFF** (allows the bot to read messages like "❤️" to trigger the mining/love mechanics in groups).
@@ -139,7 +153,7 @@ For the best experience, configure the following settings in @BotFather:
 Once the database is created and the `.env` file is ready, you can start the bot:
 
 ```bash
-python SketchBot0.03.py
+python SketchBot_1.0.py
 ```
 
 You should see logs indicating the Database Connection Pool was initialized successfully and the bot is listening to Telegram. 
@@ -149,8 +163,10 @@ Try sending `/skhelp` to the bot in Telegram to see the list of available comman
 ---
 
 ## 🏗️ Architecture Notes
+
 - **Asynchronous Execution**: External API calls to the WAX blockchain (via `requests`) and heavy Database Queries are offloaded to background threads using `asyncio.to_thread()`. This prevents the Telegram event loop from blocking when the bot is under heavy load.
 - **Connection Pooling**: `db.py` initializes a MySQL connection pool of size 10 at startup, drastically reducing TCP handshake overhead.
 
 ## 📄 License
+
 This project is open-source. Feel free to modify and adapt it to your own Web3 communities!
