@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 
 import json, os, re
 import requests
-import constants, responses, sync, random, templates, myassets, mypasses, mymagic, sketchbotlib, db
+import constants, responses, random, templates, myassets, mypasses, mymagic, sketchbotlib, db
 from handlers.economy import *
 from handlers.minigames import *
 from handlers.marketplace import *
